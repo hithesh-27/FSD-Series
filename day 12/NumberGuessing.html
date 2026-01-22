@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+</head>
+<body>
+    <main class="game">
+        <h1>Number Guessing Game</h1>
+        <p>I'm thinking of a number between <strong>1</strong> and <strong>100</strong>. Can you guess it?</p>
+
+        <div class="controls">
+            <input id="guessInput" type="number" min="1" max="100" placeholder="Enter your guess" />
+            <button id="guessBtn">Guess</button>
+            <button id="newGameBtn">New Game</button>
+        </div>
+
+        <div class="status">
+            <p id="message">Good luck!</p>
+            <p id="hint"></p>
+            <p>Attempts left: <span id="attemptsLeft"></span></p>
+            <p>Previous guesses: <span id="prevGuesses">none</span></p>
+        </div>
+    </main>
+
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; background:#f4f4f8; margin:0; }
+        .game { background:#fff; padding:20px 24px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08); width:360px; }
+        .controls { display:flex; gap:8px; margin-top:12px; }
+        input[type=number] { flex:1; padding:8px; font-size:14px; }
+        button { padding:8px 12px; font-size:14px; cursor:pointer; }
+        .status { margin-top:16px; color:#333; }
+        #message { font-weight:600; }
+    </style>
+
+    <script>
+        const MAX_ATTEMPTS = 10;
+        let secretNumber, attempts, guesses;
+
+        const input = document.getElementById('guessInput');
+        const guessBtn = document.getElementById('guessBtn');
+        const newGameBtn = document.getElementById('newGameBtn');
+        const messageEl = document.getElementById('message');
+        const hintEl = document.getElementById('hint');
+        const attemptsLeftEl = document.getElementById('attemptsLeft');
+        const prevGuessesEl = document.getElementById('prevGuesses');
+
+        function initGame() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            guesses = [];
+            messageEl.textContent = 'Good luck!';
+            hintEl.textContent = '';
+            prevGuessesEl.textContent = 'none';
+            attemptsLeftEl.textContent = MAX_ATTEMPTS;
+            input.value = '';
+            input.disabled = false;
+            guessBtn.disabled = false;
+            input.focus();
+        }
+
+        function endGame(win) {
+            input.disabled = true;
+            guessBtn.disabled = true;
+            if (win) {
+                messageEl.textContent = `Correct! The number was ${secretNumber}.`;
+            } else {
+                messageEl.textContent = `Game over. The number was ${secretNumber}.`;
+            }
+        }
+
+        function submitGuess() {
+            const value = parseInt(input.value, 10);
+            if (Number.isNaN(value) || value < 1 || value > 100) {
+                messageEl.textContent = 'Please enter a number between 1 and 100.';
+                return;
+            }
+
+            attempts++;
+            guesses.push(value);
+            prevGuessesEl.textContent = guesses.join(', ');
+            attemptsLeftEl.textContent = MAX_ATTEMPTS - attempts;
+
+            if (value === secretNumber) {
+                endGame(true);
+                hintEl.textContent = '';
+                return;
+            }
+
+            if (attempts >= MAX_ATTEMPTS) {
+                endGame(false);
+                hintEl.textContent = '';
+                return;
+            }
+
+            if (value < secretNumber) {
+                hintEl.textContent = 'Try higher.';
+            } else {
+                hintEl.textContent = 'Try lower.';
+            }
+
+            messageEl.textContent = 'Not quite — keep trying!';
+            input.value = '';
+            input.focus();
+        }
+
+        guessBtn.addEventListener('click', submitGuess);
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') submitGuess();
+        });
+        newGameBtn.addEventListener('click', initGame);
+
+        // Start the first game
+        initGame();
+    </script>
+</body>
+</html>

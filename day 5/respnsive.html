@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Responsive Design</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-p6O1XbYfKqjG3F+qQJq0Yk5K5sVf2KQ9nYQ6b2m1Y5Z8G+q3Q1QxqQe1QjQkQ2Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <style>
+            /* Reset + base */
+            * { box-sizing: border-box; }
+            html, body { height: 100%; }
+            body {
+                margin: 0;
+                font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+                background: linear-gradient(180deg, #f6f8fb 0%, #eef2f6 100%);
+                color: #0f172a;
+                -webkit-font-smoothing:antialiased;
+            }
+
+            /* Layout container */
+            .site {
+                max-width: 1100px;
+                margin: 28px auto;
+                padding: 18px;
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            /* Header / Nav */
+            .header {
+                background: #ffffff;
+                padding: 14px 18px;
+                border-radius: 12px;
+                box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .brand { font-weight: 700; font-size: 1.1rem; color: #0f172a; }
+            .navItems { list-style: none; display: flex; gap: 18px; align-items: center; margin: 0; padding: 0; }
+            .navItem { color:#334155; font-weight:600; cursor:pointer; }
+
+            /* Main area: sidebar + content */
+            .container { display: flex; gap: 20px; align-items: flex-start; }
+            .leftNav {
+                width: 220px;
+                background: #fff;
+                padding: 18px;
+                border-radius: 12px;
+                box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+                height: fit-content;
+            }
+            .leftNavItems { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; }
+            .leftNavItem { padding: 10px 12px; border-radius: 8px; color:#0f172a; font-weight:600; display:flex; gap:10px; align-items:center; }
+            .leftNavItem i { color:#7c3aed; width:18px; }
+            .leftNavItem:hover { background: linear-gradient(90deg, rgba(124,58,237,0.06), rgba(59,130,246,0.03)); cursor:pointer; }
+
+            .content {
+                flex: 1;
+                background: #fff;
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(16,24,40,0.06);
+            }
+            .content p { line-height: 1.6; color:#334155; margin-bottom: 14px; }
+            .content img { width: 100%; border-radius: 8px; display:block; object-fit:cover; }
+
+            /* Footer */
+            .footer {
+                text-align:center;
+                color:#94a3b8;
+                font-weight:500;
+            }
+
+            /* Responsive: collapse sidebar under content on small screens */
+            @media (max-width: 880px) {
+                .container { flex-direction: column; }
+                .leftNav { width: 100%; display:flex; }
+                .leftNavItems { flex-direction: row; gap:8px; overflow-x:auto; }
+                .leftNavItem { flex:0 0 auto; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="site">
+            <header class="header">
+                <div class="brand">My Portfolio</div>
+                <nav>
+                    <ul class="navItems">
+                        <li class="navItem">Home</li>
+                        <li class="navItem">About</li>
+                        <li class="navItem">Media</li>
+                        <li class="navItem">Contact</li>
+                    </ul>
+                </nav>
+            </header>
+
+            <div class="container">
+                <aside class="leftNav">
+                    <ul class="leftNavItems">
+                        <li class="leftNavItem"><i class="fa-solid fa-code"></i> HTML</li>
+                        <li class="leftNavItem"><i class="fa-brands fa-css3-alt"></i> CSS</li>
+                        <li class="leftNavItem"><i class="fa-brands fa-js-square"></i> JavaScript</li>
+                        <li class="leftNavItem"><i class="fa-brands fa-react"></i> React</li>
+                        <li class="leftNavItem"><i class="fa-solid fa-database"></i> MongoDB</li>
+                    </ul>
+                </aside>
+
+                <main class="content">
+                    <h2 style="margin-top:0;color:#0f172a">Overview</h2>
+                    <p>
+                        Hey — this is a sample professional layout. Replace this paragraph with your
+                        project description or biography. Keep copy concise and use headings to
+                        structure content for better readability.
+                    </p>
+                    <img src="./image.png" alt="Decorative image" />
+                </main>
+            </div>
+
+            <footer class="footer">© 2026 Your Name — All rights reserved</footer>
+        </div>
+    </body>
+</html>

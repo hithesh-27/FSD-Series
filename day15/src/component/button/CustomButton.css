@@ -1,0 +1,22 @@
+.custombutton {
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: rgb(48, 9, 9);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.custombutton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(146, 234, 102, 0.6);
+}
+
+.custombutton:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
+}

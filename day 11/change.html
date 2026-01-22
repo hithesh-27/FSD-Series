@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css style</title>
+</head>
+
+<body>
+    <div class="container">
+        <p id="para">Hey i am Paragraph</p>
+        <h3 id="heading">lets Learn</h3>
+    </div>
+    <button onclick="changeColor()">change color</button>
+    <button onclick="createHeading()">create heading</button>
+    <button onclick="deleteHeading()">delete heading</button>
+    <script>
+        let para = document.getElementById("para");
+        function changeColor() {
+            para.style = "color:red"
+           // para.style.backgroundColor = "blue"
+           para.style.color="red"
+        }
+        
+        function createHeading() {
+            let newHeading = document.createElement("h1");
+            newHeading.textContent = "Hey iam new";
+            newHeading.id = "newHeading";
+            document.body.appendChild(newHeading);
+        }
+        
+        function deleteHeading() {
+            let heading = document.getElementById("newHeading");
+            if (heading) {
+                heading.remove();
+            }
+        }
+        
+        let contain=document.getElementByClassName("container");
+        console.log(contain)
+
+    </script>
+</body>
+
+</html>

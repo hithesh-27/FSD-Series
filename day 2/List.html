@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
+            color: #333;
+            background: #f7f9fb;
+            padding: 20px;
+        }
+        ol[type="A"], ul {
+            max-width: 700px;
+            margin: 0 0 1rem 0;
+            padding-left: 1.2rem;
+            background: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(16,24,40,0.06);
+        }
+        ol[type="A"] { list-style-type: upper-alpha; }
+        ul[type="square"] { list-style-type: square; }
+        li {
+            padding: 8px 12px;
+            margin: 4px 8px;
+            border-radius: 4px;
+            transition: background .15s ease;
+        }
+        li:hover { background: #f0f8ff; }
+        dl { max-width: 700px; margin-top: 1rem; }
+        dt { font-weight: 700; margin-top: 0.6rem; }
+        dd { margin: 0 0 0.6rem 1rem; color: #555; }
+    </style>
+</head>
+<body>
+    <ol type="A" >
+        <li>Apple</li>
+        <li>Mango</li>
+        <li>Oranges</li>
+        <li>Veg
+            <ul>
+                <li>potato</li>
+            </ul>
+        </li>
+    </ol>
+    <ul type ="square">
+        <li>Samosa</li>
+        <li>Golgappa</li>
+        <li>Icecream</li>
+    </ul>
+    <dl>
+        <dt>HTML</dt>
+        <dd>Hyper text Markup Language</dd>
+        <dt>CSS</dt>
+        <dd>CasCading style sheet</dd>
+    </dl>
+</body>
+</html>

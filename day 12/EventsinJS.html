@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>event example</title>
+</head>
+<body>
+    <p class="para">This is a new paragraph added to the document.</p>
+    <button id="alertButton" onclick="alert('Button clicked!');">Click me !</button>
+    <script>
+        // Adding an event listener to the paragraph
+        const paragraph = document.querySelector('.para');
+        paragraph.addEventListener('click', function() {
+            alert('Paragraph clicked');
+        });
+
+        let btn = document.querySelector('#alertButton');
+        function alertMess() {
+            alert('Hey class welcome to event example!');
+        }
+        btn.addEventListener('click', alertMess);
+
+        window.addEventListener('load', function() {
+            console.log('Page has loaded successfully');
+        });
+
+    </script>
+</body>
+</html>

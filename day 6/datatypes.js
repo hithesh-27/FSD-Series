@@ -1,0 +1,14 @@
+let a=5;
+console.log(typeof a)
+let b=null
+console.log(typeof b)
+let c="hello"
+console.log(typeof c)
+let d=BigInt(764753626436)
+console.log(typeof d)
+let e=5n
+console.log(typeof e)
+let g=Symbol("hy")
+console.log(typeof g)
+let h;
+console.log(typeof h)
